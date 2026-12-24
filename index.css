@@ -4,12 +4,19 @@
     --no-hover-opacity:0.7;
 }
 
-body{
+html{
     background: rgb(34,193,195);
     background: linear-gradient(35deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 100%);
+    background-attachment: fixed;
+    -webkit-text-size-adjust: 100%;
+}
+
+body{
+    background: transparent;
     height: 100vh;
     margin: 0;
     overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
 }
 h1{
     text-align: center;
@@ -37,15 +44,23 @@ h1{
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     position: relative;
     padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
 }
-.grid-item:hover{
+.grid-item.pressing{
     border-style: inset;
+}
+@media (hover: hover) and (pointer: fine) {
+    .grid-item:hover{
+        border-style: inset;
+    }
 }
 .grid-container{
     position: relative;
     display: grid;
-    width: 700px;
-    height: 700px;
+    max-width: 100%;
     margin: auto;
 }
 .empty-cell, .clicked{
@@ -53,8 +68,10 @@ h1{
     border-style: inset;
 }
 
-.flag:hover{
-    border-style: outset;
+@media (hover: hover) and (pointer: fine) {
+    .flag:hover{
+        border-style: outset;
+    }
 }
 .flag::after{
     content: "🚩";
@@ -122,6 +139,7 @@ div[data-mine-count = "8"]::after{
 .container{
     display: grid;
     grid-template-columns: 1fr 3fr 1fr;
+    height: 100%;
 }
 .sidebar{
     padding:10px;
@@ -133,6 +151,7 @@ div[data-mine-count = "8"]::after{
 button{
     box-sizing: border-box;
     width: 100%;
+    min-height: 44px;
     border-radius: 3px;
     outline: hidden;
     border-style: hidden;
@@ -141,10 +160,13 @@ button{
     font-size: 1.2em;
     opacity: var(--no-hover-opacity);
     transition: background-color .2s;
+    touch-action: manipulation;
 }
-button:hover{
-    opacity: 1;
-    background-color: var(--setting-color-primary);
+@media (hover: hover) and (pointer: fine) {
+    button:hover{
+        opacity: 1;
+        background-color: var(--setting-color-primary);
+    }
 }
 
 /* custom slider */
@@ -158,6 +180,7 @@ button:hover{
   opacity: var(--no-hover-opacity);
   -webkit-transition: .2s;
   transition: opacity .2s;
+  touch-action: manipulation;
 }
 
 .slider:hover {
@@ -214,9 +237,13 @@ input[type="radio"]:after {
     user-select: none;
 }
 
-/* Hide the browser's default radio button */
+/* Hide the browser's default radio button; make the whole label clickable */
 .difficulty-selector input {
     position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     opacity: 0;
     cursor: pointer;
 }
@@ -269,4 +296,96 @@ input[type="radio"]:after {
     height: 8px;
     border-radius: 100%;
     background-color: var(--setting-color-primary);
+}
+
+/* mobile layout: title, mine counter, full-width restart, board, difficulty, sliders */
+@media (max-width: 800px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: auto;
+    }
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        gap: 8px;
+        padding:
+            max(8px, env(safe-area-inset-top))
+            max(8px, env(safe-area-inset-right))
+            max(12px, env(safe-area-inset-bottom))
+            max(8px, env(safe-area-inset-left));
+    }
+    .sidebar, #play-area {
+        display: contents;
+    }
+    .sidebar > * {
+        margin: 0;
+    }
+    h1 {
+        order: 1;
+        font-size: 1.8em;
+        padding: .2em 0;
+    }
+    #mineCounter {
+        order: 2;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 1.3em;
+        padding: 8px;
+    }
+    #restartButton {
+        order: 3;
+        width: 100%;
+        min-height: 48px;
+    }
+    .grid-container {
+        order: 4;
+        margin: 0 auto;
+    }
+    .difficulty-list {
+        order: 5;
+        display: flex;
+        gap: 6px;
+    }
+    .difficulty-selector {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+        padding: 8px 6px 8px 34px;
+        margin-bottom: 0;
+        min-height: 44px;
+    }
+    .checkmark {
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+    }
+    .difficulty-selector .checkmark:after {
+        top: 6px;
+        left: 6px;
+    }
+    .sliders {
+        order: 6;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .slider {
+        height: 30px;
+    }
+    .slider::-webkit-slider-thumb {
+        width: 30px;
+        height: 30px;
+    }
+    .slider::-moz-range-thumb {
+        width: 30px;
+        height: 30px;
+    }
 }

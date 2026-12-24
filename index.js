@@ -1,6 +1,31 @@
+const DIFFICULTIES = {
+    easy: { columns: 10, rows: 10, mines: 10 },
+    medium: { columns: 16, rows: 16, mines: 40 },
+    hard: { columns: 24, rows: 24, mines: 99 },
+};
+
+function saveSettings() {
+    try {
+        localStorage.setItem("settings", JSON.stringify(settings));
+    } catch (e) {
+        // storage may be unavailable (private browsing, etc.)
+    }
+}
+
+function syncDifficultySelection() {
+    document.querySelectorAll(".difficulty").forEach((radio) => {
+        const preset = DIFFICULTIES[radio.value];
+        radio.checked = !!preset &&
+            preset.columns === settings.columns &&
+            preset.rows === settings.rows &&
+            preset.mines === settings.mines;
+    });
+}
+
 // get the settings from local storage, if unset provide default values
 let settings = JSON.parse(localStorage.getItem("settings"))||{ columns: 10, rows: 10, mines: 10 };
 let longerSide;
+let baseFontSize;
 let fontSize;
 let boxSize;
 let gridItemList;
@@ -227,6 +252,32 @@ function getAdjacentClass(cellLocation, className) {
     return numOfAdjacentCells;
 }
 
+function resizeBoard() {
+    const playArea = document.getElementById("play-area");
+    const heading = playArea.querySelector("h1");
+    const container = document.querySelector(".container");
+    const stacked = window.matchMedia("(max-width: 800px)").matches;
+    const hostWidth = playArea.clientWidth > 0 ? playArea.clientWidth : container.clientWidth;
+    const availableWidth = (hostWidth || document.documentElement.clientWidth) - 16;
+    const availableHeight = stacked
+        ? window.innerHeight * 0.6
+        : window.innerHeight - heading.offsetHeight - 40;
+    const baseBoxSize = 700 / longerSide;
+    boxSize = Math.max(8, Math.floor(Math.min(
+        baseBoxSize,
+        availableWidth / settings.columns,
+        availableHeight > 0 ? availableHeight / settings.rows : baseBoxSize
+    )));
+    fontSize = Math.max(9, Math.round(baseFontSize * (boxSize / baseBoxSize)));
+    gameBoard.style.gridTemplateColumns = `repeat(${settings.columns}, ${boxSize}px)`;
+    gameBoard.style.gridTemplateRows = `repeat(${settings.rows}, ${boxSize}px)`;
+    if (gridItemList) {
+        gridItemList.forEach((item) => {
+            item.style.fontSize = `${fontSize}px`;
+        });
+    }
+}
+
 function reset() {
       // sets all values to default settings
       turnCount = 0;
@@ -302,7 +353,7 @@ function reset() {
       fontSize = 11;
       break;
   }
-
+  baseFontSize = fontSize;
 
     gridItemList = [];
     availableForMine = [];
@@ -314,11 +365,9 @@ function reset() {
 
     used = [];
 
-    boxSize = 700 / longerSide;
     gameBoard.innerHTML = "";
     gameBoard.className = "grid-container";
-    gameBoard.style.gridTemplateColumns = `repeat(${settings.columns}, ${boxSize}px)`;
-    gameBoard.style.gridTemplateRows = `repeat(${settings.rows}, ${boxSize}px)`;
+    resizeBoard();
     document.getElementById("rows-selector-value").innerText = settings.rows;
     document.getElementById("mines-selector-value").innerText = settings.mines;
     document.getElementById("cols-selector-value").innerText = settings.columns;
@@ -333,6 +382,7 @@ function reset() {
 
     gridItemCreate(settings.columns * settings.rows);
     document.getElementById("mineCounter").innerText = `Mines: ${mineCount}`;
+    syncDifficultySelection();
 }
 
 function updateCols(e) {
@@ -345,6 +395,7 @@ function updateCols(e) {
             settings.columns * settings.rows * .9
         );
     }
+    saveSettings();
     reset();
 }
 
@@ -358,11 +409,13 @@ function updateRows(e) {
             settings.columns * settings.rows * .9
         );
     }
+    saveSettings();
     reset();
 }
 
 function updateMines(e) {
     settings.mines = parseInt(e.target.value);
+    saveSettings();
     reset();
 }
 
@@ -400,9 +453,105 @@ document
     .getElementById("mines-selector")
     .addEventListener("input", updateMines);
 
+document.querySelectorAll(".difficulty").forEach((radio) => {
+    radio.addEventListener("change", (e) => {
+        const preset = DIFFICULTIES[e.target.value];
+        if (!preset) return;
+        settings = { ...preset };
+        saveSettings();
+        reset();
+    });
+});
+
 // save all settings before closing window
 window.onbeforeunload = function(){
    localStorage.setItem("settings",JSON.stringify(settings))
+}
+
+// touch input: tap to reveal (or chord on a revealed number), hold to flag
+const LONG_PRESS_MS = 450;
+const MOVE_TOLERANCE = 12;
+let touchState = null;
+
+function clearTouch() {
+    if (!touchState) return;
+    clearTimeout(touchState.timer);
+    touchState.cell.classList.remove("pressing");
+    touchState = null;
+}
+
+gameBoard.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) {
+        clearTouch();
+        return;
+    }
+    const cell = e.target.closest(".grid-item");
+    if (!cell) return;
+    // prevents scrolling, double-tap zoom and emulated mouse events on the board
+    e.preventDefault();
+    clearTouch();
+    const touch = e.touches[0];
+    touchState = {
+        cell,
+        x: touch.clientX,
+        y: touch.clientY,
+        moved: false,
+        longPressed: false,
+        timer: null,
+    };
+    cell.classList.add("pressing");
+    touchState.timer = setTimeout(() => {
+        touchState.longPressed = true;
+        cell.classList.remove("pressing");
+        if (navigator.vibrate) navigator.vibrate(15);
+        rightClick({ target: cell });
+        document.getElementById("mineCounter").innerText = `Mines: ${mineCount - flagCount}`;
+    }, LONG_PRESS_MS);
+}, { passive: false });
+
+gameBoard.addEventListener("touchmove", (e) => {
+    if (!touchState) return;
+    const touch = e.touches[0];
+    if (Math.hypot(touch.clientX - touchState.x, touch.clientY - touchState.y) > MOVE_TOLERANCE) {
+        touchState.moved = true;
+        clearTouch();
+    }
+}, { passive: true });
+
+gameBoard.addEventListener("touchend", () => {
+    if (!touchState) return;
+    const state = touchState;
+    clearTouch();
+    if (state.moved || state.longPressed) return;
+    if (state.cell.classList.contains("clicked")) {
+        bothClick({ target: state.cell });
+    } else {
+        leftClick({ target: state.cell });
+    }
+    document.getElementById("mineCounter").innerText = `Mines: ${mineCount - flagCount}`;
+});
+
+gameBoard.addEventListener("touchcancel", clearTouch);
+
+let resizeFrame = null;
+function scheduleResize() {
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = null;
+        resizeBoard();
+    });
+}
+window.addEventListener("resize", scheduleResize);
+window.addEventListener("orientationchange", () => setTimeout(scheduleResize, 150));
+if (typeof ResizeObserver !== "undefined") {
+    let lastWidth = 0;
+    new ResizeObserver((entries) => {
+        const width = entries[0].contentRect.width;
+        if (Math.abs(width - lastWidth) > 1) {
+            lastWidth = width;
+            scheduleResize();
+        }
+    }).observe(document.querySelector(".container"));
 }
 
 // game setup

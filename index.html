@@ -2,7 +2,8 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="theme-color" content="#22c1c3" />
         <title>Mine Sweeper</title>
         <link href="index.css" rel="stylesheet" />
     </head>
@@ -12,39 +13,38 @@
                 <div id="mineCounter">
                     Mines:
                 </div>
-                <label class="difficulty-selector">
-                    Easy
-                    <input
-                        type="radio"
-                        class="difficulty"
-                        name="difficulty"
-                        value="easy"
-                        style="top: 80px"
-                    />
-                    <span class="checkmark"></span>
-                </label>
-                <label class="difficulty-selector">
-                    Medium
-                    <input
-                        type="radio"
-                        class="difficulty"
-                        name="difficulty"
-                        value="medium"
-                        style="top: 100px"
-                    />
-                    <span class="checkmark"></span>
-                </label>
-                <label class="difficulty-selector">
-                    Hard
-                    <input
-                        type="radio"
-                        class="difficulty"
-                        name="difficulty"
-                        value="hard"
-                        style="top: 120px"
-                    />
-                    <span class="checkmark"></span>
-                </label>
+                <div class="difficulty-list">
+                    <label class="difficulty-selector">
+                        Easy
+                        <input
+                            type="radio"
+                            class="difficulty"
+                            name="difficulty"
+                            value="easy"
+                        />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="difficulty-selector">
+                        Medium
+                        <input
+                            type="radio"
+                            class="difficulty"
+                            name="difficulty"
+                            value="medium"
+                        />
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="difficulty-selector">
+                        Hard
+                        <input
+                            type="radio"
+                            class="difficulty"
+                            name="difficulty"
+                            value="hard"
+                        />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
             </div>
             <div id="play-area">
                 <h1>Mine Sweeper</h1>
@@ -52,47 +52,49 @@
             </div>
             <div class="sidebar">
                 <button id="restartButton">Restart</button>
-                <div>
-                    <label for="cols-selector">
-                        Columns:
-                        <span id="cols-selector-value">10</span>
-                    </label>
-                    <input
-                        type="range"
-                        id="cols-selector"
-                        min="10"
-                        max="30"
-                        value="10"
-                        class="slider"
-                    />
-                </div>
-                <div>
-                    <label for="rows-selector">
-                        Rows:
-                        <span id="rows-selector-value">10</span>
-                    </label>
-                    <input
-                        type="range"
-                        id="rows-selector"
-                        min="10"
-                        max="30"
-                        value="10"
-                        class="slider"
-                    />
-                </div>
-                <div>
-                    <label for="mines-selector">
-                        Mines:
-                        <span id="mines-selector-value">10</span>
-                    </label>
-                    <input
-                        type="range"
-                        id="mines-selector"
-                        min="5"
-                        max="90"
-                        value="10"
-                        class="slider"
-                    />
+                <div class="sliders">
+                    <div>
+                        <label for="cols-selector">
+                            Columns:
+                            <span id="cols-selector-value">10</span>
+                        </label>
+                        <input
+                            type="range"
+                            id="cols-selector"
+                            min="10"
+                            max="30"
+                            value="10"
+                            class="slider"
+                        />
+                    </div>
+                    <div>
+                        <label for="rows-selector">
+                            Rows:
+                            <span id="rows-selector-value">10</span>
+                        </label>
+                        <input
+                            type="range"
+                            id="rows-selector"
+                            min="10"
+                            max="30"
+                            value="10"
+                            class="slider"
+                        />
+                    </div>
+                    <div>
+                        <label for="mines-selector">
+                            Mines:
+                            <span id="mines-selector-value">10</span>
+                        </label>
+                        <input
+                            type="range"
+                            id="mines-selector"
+                            min="5"
+                            max="90"
+                            value="10"
+                            class="slider"
+                        />
+                    </div>
                 </div>
             </div>
         </div>
