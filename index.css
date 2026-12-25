@@ -150,6 +150,31 @@ div[data-mine-count = "8"]::after{
     margin: 10px 0;
 }
 
+.mobile-only {
+    display: none;
+}
+.mobile-topbar {
+    display: block;
+}
+.mobile-actions {
+    display: none;
+}
+.settings-panel-header,
+.settings-note,
+.settings-backdrop {
+    display: none;
+}
+.secondary-button {
+    width: auto;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 1em;
+}
+#flagModeButton[aria-pressed="true"] {
+    background-color: var(--setting-color-primary);
+    opacity: 1;
+}
+
 button{
     box-sizing: border-box;
     width: 100%;
@@ -326,18 +351,39 @@ input[type="radio"]:after {
     .sidebar > * {
         margin: 0;
     }
+    .desktop-only {
+        display: none;
+    }
+    .mobile-only {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+    }
+    .mobile-topbar {
+        order: 2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
     h1 {
         order: 1;
         font-size: 1.8em;
         padding: .2em 0;
     }
     #mineCounter {
-        order: 2;
-        width: 100%;
+        flex: 1;
+        width: auto;
         box-sizing: border-box;
         text-align: center;
-        font-size: 1.3em;
+        font-size: 1.2em;
         padding: 8px;
+    }
+    #settingsToggle {
+        flex: 0 0 auto;
+        min-height: 44px;
+        white-space: nowrap;
     }
     #restartButton {
         order: 3;
@@ -348,10 +394,71 @@ input[type="radio"]:after {
         order: 4;
         margin: 0 auto;
     }
-    .difficulty-list {
+    .mobile-actions {
         order: 5;
         display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+    #flagModeButton {
+        width: 100%;
+        min-height: 48px;
+        font-weight: 700;
+    }
+    #flagModeButton[aria-pressed="true"]::before {
+        content: "✓ ";
+    }
+    .settings-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.25);
+        z-index: 20;
+    }
+    .settings-backdrop.open {
+        display: block;
+    }
+    .settings-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(247,244,223,0.98) 100%);
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+        padding: 14px 14px max(16px, env(safe-area-inset-bottom));
+        transform: translateY(105%);
+        transition: transform .22s ease;
+        max-height: 75vh;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    .settings-panel.open {
+        transform: translateY(0);
+    }
+    .settings-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    .settings-title {
+        font-size: 1.1em;
+        font-weight: 700;
+    }
+    .settings-note {
+        display: block;
+        margin: 0 0 10px 0;
+        font-size: 0.9em;
+        opacity: 0.85;
+    }
+    .difficulty-list {
+        display: flex;
         gap: 6px;
+        margin-bottom: 10px;
     }
     .difficulty-selector {
         flex: 1;

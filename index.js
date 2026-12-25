@@ -41,6 +41,7 @@ let availableForMine;
 let leftButtonDown = false;
 let rightButtonDown = false;
 let lastTouchTime = 0;
+let flagMode = false;
 
 function createMines(mineCount) {
     const target = Math.min(mineCount, availableForMine.length);
@@ -65,6 +66,7 @@ function gridItemCreate(boxCount) {
 }
 
 function click(e) {
+    if (Date.now() - lastTouchTime < 700) return;
     setTimeout(() => {
         if (leftButtonDown && rightButtonDown) {
             bothClick(e);
@@ -267,9 +269,9 @@ function resizeBoard() {
     const hostWidth = playArea.clientWidth > 0 ? playArea.clientWidth : container.clientWidth;
     const availableWidth = (hostWidth || document.documentElement.clientWidth) - 16;
     const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    const availableHeight = stacked
-        ? viewportHeight - 260
-        : viewportHeight - heading.offsetHeight - 40;
+    // mobile reserves space for topbar/restart/mode button; desktop uses heading only
+    const reserved = stacked ? 230 : heading.offsetHeight - 40;
+    const availableHeight = viewportHeight - reserved;
     const baseBoxSize = 700 / longerSide;
     boxSize = Math.max(8, Math.floor(Math.min(
         baseBoxSize,
@@ -465,6 +467,44 @@ document
     .getElementById("mines-selector")
     .addEventListener("input", updateMines);
 
+const settingsPanel = document.getElementById("settingsPanel");
+const settingsBackdrop = document.getElementById("settingsBackdrop");
+const settingsToggle = document.getElementById("settingsToggle");
+const closeSettingsButton = document.getElementById("closeSettingsButton");
+const flagModeButton = document.getElementById("flagModeButton");
+
+function setFlagMode(enabled) {
+    flagMode = enabled;
+    if (flagModeButton) {
+        flagModeButton.setAttribute("aria-pressed", String(flagMode));
+        flagModeButton.textContent = flagMode ? "⛏ Dig" : "🚩 Flag";
+    }
+}
+
+function setSettingsOpen(open) {
+    if (!settingsPanel || !settingsBackdrop || !settingsToggle) return;
+    settingsPanel.classList.toggle("open", open);
+    settingsBackdrop.classList.toggle("open", open);
+    settingsToggle.setAttribute("aria-expanded", String(open));
+    settingsToggle.textContent = open ? "✕ Close" : "⚙ Settings";
+}
+
+if (flagModeButton) {
+    flagModeButton.addEventListener("click", () => setFlagMode(!flagMode));
+}
+if (settingsToggle) {
+    settingsToggle.addEventListener("click", () => {
+        setSettingsOpen(!settingsPanel.classList.contains("open"));
+    });
+}
+if (closeSettingsButton) {
+    closeSettingsButton.addEventListener("click", () => setSettingsOpen(false));
+}
+if (settingsBackdrop) {
+    settingsBackdrop.addEventListener("click", () => setSettingsOpen(false));
+}
+setFlagMode(false);
+
 document.querySelectorAll(".difficulty").forEach((radio) => {
     radio.addEventListener("change", (e) => {
         const preset = DIFFICULTIES[e.target.value];
@@ -537,7 +577,9 @@ gameBoard.addEventListener("touchend", () => {
     const state = touchState;
     clearTouch();
     if (state.moved || state.longPressed) return;
-    if (state.cell.classList.contains("clicked")) {
+    if (flagMode) {
+        rightClick({ target: state.cell });
+    } else if (state.cell.classList.contains("clicked")) {
         bothClick({ target: state.cell });
     } else {
         leftClick({ target: state.cell });
