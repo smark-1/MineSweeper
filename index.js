@@ -486,7 +486,6 @@ function setSettingsOpen(open) {
     settingsPanel.classList.toggle("open", open);
     settingsBackdrop.classList.toggle("open", open);
     settingsToggle.setAttribute("aria-expanded", String(open));
-    settingsToggle.textContent = open ? "✕ Close" : "⚙ Settings";
 }
 
 if (flagModeButton) {
