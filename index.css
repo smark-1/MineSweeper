@@ -353,7 +353,7 @@ input[type="radio"]:after {
         margin: 0;
     }
     .desktop-only {
-        display: none;
+        display: none !important;
     }
     .mobile-only {
         display: inline-flex;
@@ -458,16 +458,20 @@ input[type="radio"]:after {
     }
     .difficulty-list {
         display: flex;
-        gap: 6px;
+        gap: 8px;
         margin-bottom: 10px;
     }
+    .settings-difficulty {
+        display: flex;
+    }
     .difficulty-selector {
-        flex: 1;
+        flex: 1 1 0;
         min-width: 0;
         display: flex;
         align-items: center;
+        justify-content: flex-start;
         font-size: 16px;
-        padding: 8px 6px 8px 34px;
+        padding: 10px 8px 10px 34px;
         margin-bottom: 0;
         min-height: 44px;
     }
