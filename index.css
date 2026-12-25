@@ -165,6 +165,9 @@ div[data-mine-count = "8"]::after{
 .settings-difficulty {
     display: none;
 }
+.title-bar {
+    display: contents;
+}
 .secondary-button {
     width: auto;
     min-height: 36px;
