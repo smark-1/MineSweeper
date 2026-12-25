@@ -413,10 +413,33 @@ input[type="radio"]:after {
         gap: 8px;
         width: 100%;
     }
-    h1 {
+    .title-bar {
         order: 1;
-        font-size: 1.8em;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        align-items: center;
+        gap: 8px;
+    }
+    .title-bar h1 {
+        order: 0;
+        font-size: 1.6em;
         padding: .2em 0;
+        margin: 0;
+        text-align: center;
+    }
+    .icon-button {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        font-size: 1.35em;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
     }
     #mineCounter {
         flex: 1;
@@ -426,15 +449,8 @@ input[type="radio"]:after {
         font-size: 1.2em;
         padding: 8px;
     }
-    #settingsToggle {
-        flex: 0 0 auto;
-        min-height: 44px;
-        white-space: nowrap;
-    }
     #restartButton {
-        order: 3;
-        width: 100%;
-        min-height: 48px;
+        display: none;
     }
     .grid-container {
         order: 4;

@@ -14,11 +14,14 @@
                     <div id="mineCounter">
                         Mines:
                     </div>
-                    <button id="settingsToggle" type="button" class="mobile-only" aria-controls="settingsPanel" aria-expanded="false">⚙ Settings</button>
                 </div>
             </div>
             <div id="play-area">
-                <h1>Mine Sweeper</h1>
+                <div class="title-bar">
+                    <button id="settingsToggle" type="button" class="icon-button mobile-only" aria-controls="settingsPanel" aria-expanded="false" aria-label="Settings">⚙</button>
+                    <h1>Mine Sweeper</h1>
+                    <button id="restartButtonMobile" type="button" class="icon-button mobile-only" aria-label="Restart">↻</button>
+                </div>
                 <div class="grid-container" id="board"></div>
             </div>
             <div class="sidebar sidebar-right">

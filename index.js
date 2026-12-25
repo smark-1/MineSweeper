@@ -461,6 +461,8 @@ document
     .getElementById("play-area")
     .addEventListener("contextmenu", (e) => e.preventDefault());
 document.getElementById("restartButton").addEventListener("click", reset);
+const restartButtonMobile = document.getElementById("restartButtonMobile");
+if (restartButtonMobile) restartButtonMobile.addEventListener("click", reset);
 document.getElementById("cols-selector").addEventListener("input", updateCols);
 document.getElementById("rows-selector").addEventListener("input", updateRows);
 document
