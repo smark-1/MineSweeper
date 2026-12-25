@@ -61,6 +61,12 @@ h1{
 }
 #play-area {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#play-area h1 {
+    width: 100%;
 }
 .grid-container{
     position: relative;
