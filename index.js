@@ -40,6 +40,7 @@ let availableForMine;
 
 let leftButtonDown = false;
 let rightButtonDown = false;
+let lastTouchTime = 0;
 
 function createMines(mineCount) {
     for (let i = 0; i < mineCount; i++) {
@@ -422,6 +423,8 @@ function updateMines(e) {
 
 // event listeners
 document.addEventListener("mousedown", (e) => {
+  // ignore mouse events synthesized from touch input
+  if (Date.now() - lastTouchTime < 700) return;
   // left click
   if (e.button === 0) {
     leftButtonDown = true;
@@ -487,8 +490,8 @@ gameBoard.addEventListener("touchstart", (e) => {
     }
     const cell = e.target.closest(".grid-item");
     if (!cell) return;
-    // prevents scrolling, double-tap zoom and emulated mouse events on the board
-    e.preventDefault();
+    // touch-action: pan-y allows vertical scrolling; suppress emulated mouse events below
+    lastTouchTime = Date.now();
     clearTouch();
     const touch = e.touches[0];
     touchState = {
