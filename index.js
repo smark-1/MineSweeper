@@ -557,6 +557,10 @@ function scheduleResize() {
 }
 window.addEventListener("resize", scheduleResize);
 window.addEventListener("orientationchange", scheduleResize);
+window.addEventListener("blur", () => {
+    leftButtonDown = false;
+    rightButtonDown = false;
+});
 if (typeof ResizeObserver !== "undefined") {
     let lastWidth = 0;
     new ResizeObserver((entries) => {
