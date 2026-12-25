@@ -552,7 +552,7 @@ function scheduleResize() {
     });
 }
 window.addEventListener("resize", scheduleResize);
-window.addEventListener("orientationchange", () => setTimeout(scheduleResize, 150));
+window.addEventListener("orientationchange", scheduleResize);
 if (typeof ResizeObserver !== "undefined") {
     let lastWidth = 0;
     new ResizeObserver((entries) => {
