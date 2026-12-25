@@ -508,11 +508,13 @@ gameBoard.addEventListener("touchstart", (e) => {
         timer: null,
     };
     cell.classList.add("pressing");
-    touchState.timer = setTimeout(() => {
-        touchState.longPressed = true;
-        cell.classList.remove("pressing");
+    const state = touchState;
+    state.timer = setTimeout(() => {
+        if (touchState !== state) return;
+        state.longPressed = true;
+        state.cell.classList.remove("pressing");
         if (navigator.vibrate) navigator.vibrate(15);
-        rightClick({ target: cell });
+        rightClick({ target: state.cell });
         document.getElementById("mineCounter").innerText = `Mines: ${mineCount - flagCount}`;
     }, LONG_PRESS_MS);
 }, { passive: false });
