@@ -602,6 +602,8 @@ window.addEventListener("blur", () => {
     leftButtonDown = false;
     rightButtonDown = false;
 });
+// enable :active CSS feedback on iOS Safari
+document.addEventListener("touchstart", () => {}, { passive: true });
 if (typeof ResizeObserver !== "undefined") {
     let lastWidth = 0;
     new ResizeObserver((entries) => {
