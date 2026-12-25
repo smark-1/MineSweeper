@@ -477,7 +477,7 @@ document.querySelectorAll(".difficulty").forEach((radio) => {
 
 // save all settings before closing window
 window.onbeforeunload = function(){
-   localStorage.setItem("settings",JSON.stringify(settings))
+   saveSettings();
 }
 
 // touch input: tap to reveal (or chord on a revealed number), hold to flag
