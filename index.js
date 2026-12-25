@@ -43,10 +43,12 @@ let rightButtonDown = false;
 let lastTouchTime = 0;
 
 function createMines(mineCount) {
-    for (let i = 0; i < mineCount; i++) {
+    const target = Math.min(mineCount, availableForMine.length);
+    for (let i = 0; i < target; i++) {
         let cell = Math.floor(Math.random() * availableForMine.length);
-        gridItemList[availableForMine[cell]].classList.add("mine");
-        availableForMine = availableForMine.filter((mine)=>{return parseInt(gridItemList[availableForMine[cell]].dataset.cellLocation) !== mine});
+        const location = availableForMine[cell];
+        gridItemList[location].classList.add("mine");
+        availableForMine = availableForMine.filter((mine) => mine !== location);
     }
 }
 
@@ -365,6 +367,10 @@ function reset() {
     availableForMine = [];
 
     // make different difficulty levels with different amounts of mines
+    const cellCount = settings.columns * settings.rows;
+    const maxMines = Math.min(Math.floor(cellCount * 0.9), Math.max(1, cellCount - 9));
+    const minMines = Math.min(Math.max(1, Math.floor(longerSide / 2)), maxMines);
+    settings.mines = Math.min(maxMines, Math.max(minMines, settings.mines));
     mineCount = Math.floor(settings.mines);
     // mineCount = Math.floor(3);
     flagCount = 0;
@@ -380,10 +386,8 @@ function reset() {
     document.getElementById("cols-selector").value=settings.columns;
     document.getElementById("rows-selector").value=settings.rows;
 
-    minesRangeSelector.max = Math.floor(
-        settings.columns * settings.rows * .9
-    );
-    minesRangeSelector.min = Math.floor(longerSide / 2);
+    minesRangeSelector.max = maxMines;
+    minesRangeSelector.min = minMines;
     minesRangeSelector.value = settings.mines;
 
     gridItemCreate(settings.columns * settings.rows);
