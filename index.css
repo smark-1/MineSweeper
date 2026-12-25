@@ -161,7 +161,8 @@ div[data-mine-count = "8"]::after{
 }
 .settings-panel-header,
 .settings-note,
-.settings-backdrop {
+.settings-backdrop,
+.settings-difficulty {
     display: none;
 }
 .secondary-button {
