@@ -253,16 +253,21 @@ function getAdjacentClass(cellLocation, className) {
     return numOfAdjacentCells;
 }
 
+function isStackedLayout() {
+    return window.matchMedia("(max-width: 800px)").matches;
+}
+
 function resizeBoard() {
     const playArea = document.getElementById("play-area");
     const heading = playArea.querySelector("h1");
     const container = document.querySelector(".container");
-    const stacked = window.matchMedia("(max-width: 800px)").matches;
+    const stacked = isStackedLayout();
     const hostWidth = playArea.clientWidth > 0 ? playArea.clientWidth : container.clientWidth;
     const availableWidth = (hostWidth || document.documentElement.clientWidth) - 16;
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const availableHeight = stacked
-        ? window.innerHeight * 0.6
-        : window.innerHeight - heading.offsetHeight - 40;
+        ? viewportHeight - 260
+        : viewportHeight - heading.offsetHeight - 40;
     const baseBoxSize = 700 / longerSide;
     boxSize = Math.max(8, Math.floor(Math.min(
         baseBoxSize,
