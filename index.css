@@ -448,9 +448,7 @@ input[type="radio"]:after {
         min-height: 48px;
         font-weight: 700;
     }
-    #flagModeButton[aria-pressed="true"]::before {
-        content: "✓ ";
-    }
+
     .settings-backdrop {
         display: none;
         position: fixed;

@@ -477,7 +477,7 @@ function setFlagMode(enabled) {
     flagMode = enabled;
     if (flagModeButton) {
         flagModeButton.setAttribute("aria-pressed", String(flagMode));
-        flagModeButton.textContent = flagMode ? "⛏ Dig" : "🚩 Flag";
+        flagModeButton.textContent = flagMode ? "🚩 Flag: On" : "🚩 Flag: Off";
     }
 }
 
