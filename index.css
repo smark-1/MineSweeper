@@ -181,20 +181,31 @@ button{
     width: 100%;
     min-height: 44px;
     border-radius: 3px;
-    outline: hidden;
     border-style: hidden;
     background-color: var(--setting-color-secondary);
     padding: 10px;
     font-size: 1.2em;
     opacity: var(--no-hover-opacity);
-    transition: background-color .2s;
+    cursor: pointer;
+    transition: background-color .15s ease, opacity .15s ease, transform .08s ease, filter .15s ease, box-shadow .15s ease;
     touch-action: manipulation;
 }
 @media (hover: hover) and (pointer: fine) {
     button:hover{
         opacity: 1;
         background-color: var(--setting-color-primary);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
+}
+button:active{
+    opacity: 1;
+    transform: translateY(1px) scale(0.985);
+    filter: brightness(0.9);
+    box-shadow: none;
+}
+button:focus-visible{
+    outline: 3px solid rgba(35, 31, 190, 0.35);
+    outline-offset: 2px;
 }
 
 /* custom slider */
@@ -222,6 +233,7 @@ button{
   height: 25px;
   background: var(--setting-color-primary);
   cursor: pointer;
+  transition: transform .1s ease, filter .15s ease, box-shadow .15s ease;
 }
 
 .slider::-moz-range-thumb {
@@ -229,6 +241,25 @@ button{
   height: 25px;
   background: var(--setting-color-primary);
   cursor: pointer;
+  transition: transform .1s ease, filter .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .slider:hover::-webkit-slider-thumb {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(35, 31, 190, 0.12);
+  }
+  .slider:hover::-moz-range-thumb {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(35, 31, 190, 0.12);
+  }
+}
+.slider:active::-webkit-slider-thumb {
+  transform: scale(0.96);
+  filter: brightness(0.9);
+}
+.slider:active::-moz-range-thumb {
+  transform: scale(0.96);
+  filter: brightness(0.9);
 }
 
 input[type="radio"]{
@@ -263,6 +294,8 @@ input[type="radio"]:after {
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+    transition: background-color .15s ease, transform .08s ease, filter .15s ease;
+    border-radius: 8px;
 }
 
 /* Hide the browser's default radio button; make the whole label clickable */
@@ -291,10 +324,19 @@ input[type="radio"]:after {
     transition: opacity .2s;
 }
 
-/* On mouse-over, add a grey background color */
-.difficulty-selector:hover input~.checkmark {
-    background-color: var(--setting-color-secondary);
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+    .difficulty-selector:hover {
+        background-color: rgba(35, 31, 190, 0.06);
+    }
+    .difficulty-selector:hover input~.checkmark {
+        background-color: var(--setting-color-secondary);
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+.difficulty-selector:active {
+    transform: scale(0.985);
+    filter: brightness(0.96);
 }
 
 /* When the radio button is checked, add a blue background */
