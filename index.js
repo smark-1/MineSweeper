@@ -274,7 +274,7 @@ function resizeBoard() {
         availableWidth / settings.columns,
         availableHeight > 0 ? availableHeight / settings.rows : baseBoxSize
     )));
-    fontSize = Math.max(9, Math.round(baseFontSize * (boxSize / baseBoxSize)));
+    fontSize = Math.max(7, Math.min(47, Math.round(baseFontSize * (boxSize / baseBoxSize))));
     gameBoard.style.gridTemplateColumns = `repeat(${settings.columns}, ${boxSize}px)`;
     gameBoard.style.gridTemplateRows = `repeat(${settings.rows}, ${boxSize}px)`;
     if (gridItemList) {
